@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Reporte: event-service-artillery-test</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;padding:24px}
+.container{max-width:900px;margin:0 auto}
+.card{background:#fff;padding:18px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.08);margin-bottom:18px}
+h1{text-align:center}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Reporte de Rendimiento — event-service-artillery-test</h1>
+  <div class="card">
+    <h2>Resumen</h2>
+    <table>
+      <tr><th>Fecha</th><td>2025-11-20T11:41:00-05:00</td></tr>
+      <tr><th>Total solicitudes (http.requests)</th><td>7350</td></tr>
+      <tr><th>Total respuestas 2xx (http.codes.201)</th><td>7350</td></tr>
+      <tr><th>Bytes descargados</th><td>1182249</td></tr>
+      <tr><th>Promedio req/s</th><td>43</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Estadísticas de latencia (ms)</h2>
+    <canvas id="latencyChart" width="800" height="300"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Fases del test</h2>
+    <table>
+      <tr><th>Fase</th><th>Duración (s)</th><th>arrivalRate</th></tr>
+<tr><td>warmup</td><td>30</td><td>5</td></tr>
+<tr><td>carga_media</td><td>60</td><td>20</td></tr>
+<tr><td>carga_alta</td><td>60</td><td>50</td></tr>
+<tr><td>estres</td><td>30</td><td>100</td></tr>
+
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Observaciones</h2>
+    <p>This synthetic report mirrors the Artillery output you provided: 7350 total requests, mean response time 12.7ms, p95 19.1ms, p99 262.5ms.</p>
+  </div>
+</div>
+
+<script>
+const ctx = document.getElementById('latencyChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['min','mean','median','p95','p99','max'],
+    datasets: [{
+      label: 'Latency (ms)',
+      data: [2,12.7,6,19.1,262.5,725]
+    }]
+  },
+  options: {
+    responsive:true,
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+</body>
+</html>

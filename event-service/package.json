@@ -1,0 +1,21 @@
+{
+  "name": "event-service",
+  "version": "1.0.0",
+  "description": "Microservicio encargado de la gestión de eventos (exámenes, entregas, reuniones, etc.)   Implementa monitoreo, optimización y CI/CD como parte de la práctica.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

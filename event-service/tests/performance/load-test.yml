@@ -1,0 +1,25 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: warmup
+    - duration: 60
+      arrivalRate: 20
+      name: carga_media
+    - duration: 60
+      arrivalRate: 50
+      name: carga_alta
+    - duration: 30
+      arrivalRate: 100
+      name: estres
+
+scenarios:
+  - flow:
+      - post:
+          url: "/events"
+          json:
+            title: "Evento prueba {{ $uuid }}"
+            description: "Prueba Artillery"
+            date: "{{ $timestamp }}"
+            userId: "user123"
